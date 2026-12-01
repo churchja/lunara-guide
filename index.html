@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Set up and get to know your LUNARA Moon lamp: the parts, the app, setup in 5 steps, and quick fixes.">
+<title>LUNARA Moon Lamp</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800;900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* One committed look: paper pages with fixed navy bands (from the LUNARA Guide design system). */
+  :root {
+    color-scheme: light;
+    --ground: #f7f5f4; --ground-2: #efe9df; --ink: #0d1829; --ink-muted: #4a5570;
+    --red: #c8250f; --blue: #0b3d91; --navy: #0d1829; --white: #f7f5f4;
+    --red-signal: #f64137; --gold: #e9cf86; --on-navy-muted: #a9b4c8; --silver: #b9b9bb;
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --label: "Courier Prime", "Courier New", monospace;
+    --gutter: max(16px, env(safe-area-inset-left));
+    --gutter-r: max(16px, env(safe-area-inset-right));
+    --radius: 14px; --radius-lg: 22px;
+    --wrap: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.55 var(--display); overflow-x: hidden; }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--blue); }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.08; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(30px, 5vw, 50px); font-weight: 800; }
+  h3 { font-size: 22px; font-weight: 800; }
+  p { margin: 0; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter-r); }
+  .kicker { font: 700 13px/1.2 var(--label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--red); margin-bottom: 12px; }
+  .navy .kicker { color: var(--gold); }
+  .lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--ink-muted); max-width: 40em; margin-top: 16px; }
+  section { padding: clamp(56px, 9vw, 104px) 0; }
+  .navy { background: var(--navy); color: var(--white); }
+  .navy .lede { color: var(--on-navy-muted); }
+  .band-2 { background: var(--ground-2); }
+
+  /* ------------------------------------------------ top bar */
+  .bar { position: sticky; top: 0; z-index: 10; background: rgba(13, 24, 41, 0.94); backdrop-filter: blur(8px); color: var(--white); border-bottom: 3px solid var(--red); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 16px; }
+  .mark { font: 900 22px/1 var(--display); letter-spacing: 0.08em; color: var(--white); text-decoration: none; white-space: nowrap; }
+  .mark i { color: var(--red-signal); font-style: normal; }
+  .bar nav { display: flex; gap: 22px; }
+  .bar nav a { color: var(--white); text-decoration: none; font: 700 13px/1 var(--label); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; }
+  .bar nav a:hover, .bar nav a:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
+  @media (max-width: 640px) { .bar nav .wide { display: none; } .bar nav { gap: 14px; } }
+
+  /* ------------------------------------------------ hero */
+  .hero { padding: clamp(40px, 7vw, 88px) 0 clamp(56px, 8vw, 96px); position: relative; overflow: hidden; }
+  .hero .top { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .hero h1 { font-size: clamp(42px, 7.4vw, 86px); font-weight: 900; }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 999px; font: 800 16px/1 var(--display); text-decoration: none; }
+  .btn.primary { background: var(--red); color: var(--white); }
+  .btn.primary:hover { background: #a91e0b; }
+  .btn.ghost { border: 2px solid var(--white); color: var(--white); }
+  .btn.ghost:hover { background: rgba(247, 245, 244, 0.1); }
+  .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .moonbox { position: relative; justify-self: center; width: min(100%, 460px); }
+  .moon { position: relative; aspect-ratio: 1; border-radius: 50%; }
+  .moon::before { content: ""; position: absolute; inset: -18%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 150, 0.32) 0%, rgba(255, 214, 150, 0.1) 42%, rgba(13, 24, 41, 0) 68%); pointer-events: none; }
+  .moon img, .moon canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; }
+  .moon img { filter: sepia(0.28) saturate(1.3) brightness(1.06); }
+  .moonread { margin-top: 22px; text-align: center; font: 700 14px/1.4 var(--label); letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+  .moonread small { display: block; font-weight: 400; letter-spacing: 0.04em; text-transform: none; color: var(--on-navy-muted); font-size: 13px; margin-top: 4px; }
+  .hero .astro { position: absolute; width: clamp(84px, 12vw, 132px); left: -4%; top: -3%; transform: rotate(-8deg); }
+  @media (max-width: 820px) {
+    .hero .top { grid-template-columns: 1fr; }
+    .moonbox { width: min(78%, 340px); margin-top: 8px; }
+    .hero .astro { left: -12%; }
+  }
+
+  /* ------------------------------------------------ stats */
+  .stats { margin-top: clamp(40px, 6vw, 72px); display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(247, 245, 244, 0.16); }
+  .stat { padding: 26px 20px 30px 0; }
+  .stat b { display: block; font: 900 clamp(34px, 4.6vw, 50px)/1 var(--display); color: var(--white); }
+  .stat b.r { color: var(--red-signal); } .stat b.g { color: var(--gold); }
+  .stat span { display: block; margin-top: 8px; color: var(--on-navy-muted); font-size: 15px; }
+  @media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; } }
+
+  /* ------------------------------------------------ meet the lamp */
+  .meet { display: grid; grid-template-columns: 1fr 1fr 1.05fr; gap: clamp(16px, 3vw, 36px); align-items: end; margin-top: 44px; }
+  .shot { position: relative; background: #fff; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid #e2ddd3; }
+  .real { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 36px); margin-top: 36px; }
+  .real img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  @media (max-width: 640px) { .real { grid-template-columns: 1fr; } }
+  .pin { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: var(--red); color: var(--white); font: 800 17px/34px var(--display); text-align: center; box-shadow: 0 0 0 4px rgba(247, 245, 244, 0.95); }
+  .shot figcaption, figure figcaption { font: 400 13px/1.4 var(--label); color: var(--ink-muted); padding: 10px 14px 14px; }
+  figure { margin: 0; }
+  .parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+  .parts li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+  .parts .n { width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: var(--white); font: 800 17px/34px var(--display); text-align: center; }
+  .parts b { display: block; font-size: 19px; }
+  .parts span { color: var(--ink-muted); }
+  @media (max-width: 900px) { .meet { grid-template-columns: 1fr 1fr; } .meet .parts { grid-column: 1 / -1; } }
+
+  /* ------------------------------------------------ feature tour */
+  .tour { display: grid; gap: clamp(56px, 8vw, 96px); margin-top: 48px; }
+  .feat { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .feat:nth-child(even) .phonecol { order: -1; }
+  .feat h3 { font-size: clamp(26px, 3.4vw, 36px); margin-bottom: 14px; }
+  .feat .body { color: var(--ink-muted); font-size: 18px; }
+  .feat ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .feat li { padding-left: 28px; position: relative; }
+  .feat li::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(90deg, var(--ink) 50%, var(--gold) 50%); box-shadow: inset 0 0 0 2px var(--ink); }
+  .phonecol { display: flex; justify-content: center; gap: 16px; }
+  .phone { background: var(--navy); padding: 10px; border-radius: 34px; box-shadow: 0 24px 48px -24px rgba(13, 24, 41, 0.55); width: min(100%, 300px); }
+  .phone img { border-radius: 26px; width: 100%; }
+  .phone.sm { width: min(48%, 230px); align-self: flex-start; }
+  .phone.sm:nth-child(2) { margin-top: 56px; }
+  @media (max-width: 820px) {
+    .feat { grid-template-columns: 1fr; }
+    .feat:nth-child(even) .phonecol { order: 0; }
+    .phone { width: min(78%, 300px); }
+  }
+
+  /* ------------------------------------------------ balloons */
+  .balloon { border-radius: var(--radius); padding: 16px 18px 18px; margin-top: 22px; display: flex; flex-direction: column; gap: 6px; max-width: 34em; }
+  .balloon .tag { align-self: flex-start; font: 700 12px/1 var(--label); letter-spacing: 0.14em; padding: 6px 9px 5px; border-radius: 6px; }
+  .balloon p { font-size: 16px; }
+  .balloon .src { font: 400 12.5px/1.35 var(--label); }
+  .fact { background: var(--navy); color: var(--white); }
+  .fact .tag { background: var(--gold); color: var(--navy); }
+  .fact .src { color: var(--on-navy-muted); }
+  .note { background: var(--ground-2); border-left: 6px solid var(--blue); }
+  .band-2 .note { background: var(--ground); }
+  .note .tag { background: var(--blue); color: var(--white); }
+  .warn { background: var(--ground); border: 4px solid var(--red); }
+  .warn .tag { background: var(--red); color: var(--white); }
+  .callout { display: flex; align-items: flex-end; gap: 10px; }
+  .callout img { width: 76px; flex: none; }
+  .callout .balloon { flex: 1; }
+
+  /* ------------------------------------------------ themes */
+  .themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 24px); margin-top: 44px; }
+  .themes figure { text-align: center; }
+  .themes .phone { width: 100%; }
+  .themes figcaption { color: var(--gold); font: 700 12.5px/1.35 var(--label); letter-spacing: 0.1em; text-transform: uppercase; padding: 14px 0 0; }
+  @media (max-width: 760px) { .themes { grid-template-columns: 1fr 1fr; } }
+
+  /* ------------------------------------------------ inside */
+  .inside { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; margin-top: 40px; }
+  .inside .shot { background: #f8f8f8; }
+  .stack { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 14px; }
+  .stack li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 12px; }
+  .stack li::before { content: counter(s); width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--ink); font: 800 16px/30px var(--display); text-align: center; }
+  .stack b { display: block; }
+  .stack span { color: var(--ink-muted); }
+  @media (max-width: 820px) { .inside { grid-template-columns: 1fr; } }
+
+  /* ------------------------------------------------ box */
+  .box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+  .card { background: var(--ground); border-radius: var(--radius-lg); padding: 26px 24px 28px; border: 1px solid #e2ddd3; }
+  .card .tagline { font: 700 12px/1 var(--label); letter-spacing: 0.14em; color: var(--red); text-transform: uppercase; }
+  .card h3 { margin: 10px 0 8px; }
+  .card p { color: var(--ink-muted); }
+  .card.bring { background: transparent; border: 2px dashed var(--ink-muted); }
+  @media (max-width: 760px) { .box { grid-template-columns: 1fr; } }
+
+  /* ------------------------------------------------ setup steps */
+  .steps { display: grid; gap: 22px; margin-top: 44px; counter-reset: step; }
+  .step { display: grid; grid-template-columns: 76px 1fr minmax(0, 0.8fr); gap: clamp(16px, 3vw, 36px); align-items: start; background: #fff; border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 32px); border: 1px solid #e2ddd3; }
+  .step .num { width: 64px; height: 64px; border-radius: 50%; background: var(--blue); color: var(--white); font: 900 32px/64px var(--display); text-align: center; }
+  .step:nth-child(odd) .num { background: var(--red); }
+  .step h3 { font-size: clamp(22px, 2.8vw, 28px); margin-bottom: 10px; }
+  .step .txt p + p { margin-top: 10px; }
+  .step .txt { color: var(--ink); }
+  .addr { display: inline-block; font: 700 clamp(15px, 2.2vw, 21px)/1.2 var(--label); background: var(--navy); color: var(--gold); padding: 9px 14px; border-radius: 8px; margin: 4px 0; overflow-wrap: anywhere; }
+  .step .pic { align-self: center; }
+  .step .pic img { border-radius: var(--radius); }
+  .step .pic .phone { width: min(100%, 250px); margin: 0 auto; }
+  .oled { background: #05070b; border-radius: 12px; padding: 16px 18px; font: 700 15px/1.55 var(--label); color: #e9f2ff; border: 6px solid #1b1d21; max-width: 330px; margin: 0 auto; }
+  .oled .hd { color: #8fd3ff; letter-spacing: 0.08em; }
+  .oled .v { color: #ffd27a; }
+  .cap { font: 400 12.5px/1.35 var(--label); color: var(--ink-muted); text-align: center; margin-top: 8px; }
+  .step .balloon { margin-top: 16px; }
+  @media (max-width: 900px) {
+    .step { grid-template-columns: 56px 1fr; }
+    .step .num { width: 52px; height: 52px; font-size: 26px; line-height: 52px; }
+    .step .pic { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) { .step .callout img { display: none; } }
+
+  /* ------------------------------------------------ reference */
+  .chip { display: inline-block; font: 700 13px/1 var(--label); letter-spacing: .06em; color: #46d9f2; background: #05070b; border: 3px solid #1b1d21; border-radius: 5px; padding: 4px 6px; white-space: nowrap; }
+  .screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+  .screens figure { margin: 0; }
+  .screens svg { display: block; width: 100%; height: auto; border: 5px solid #1b1d21; border-radius: 8px; background: #05070b; }
+  .screens figure figcaption { margin-top: 6px; padding: 0; font: 400 15px/1.4 var(--display); color: var(--ink); }
+  .screens figcaption b { font-family: var(--label); }
+  .screenkey { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 22px; align-items: center; }
+  .screenkey ol { margin: 0; padding-left: 1.3em; line-height: 1.5; }
+  @media (max-width: 760px) { .screens { grid-template-columns: 1fr 1fr; } .screenkey { grid-template-columns: 1fr; } }
+  .ref { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 44px; }
+  .panel { background: #fff; border-radius: var(--radius-lg); padding: 24px; border: 1px solid #e2ddd3; min-width: 0; }
+  .panel h3 { margin-bottom: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th { text-align: left; font: 700 12px/1.2 var(--label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); padding: 0 10px 10px 0; border-bottom: 2px solid var(--ink); }
+  td { padding: 12px 10px 12px 0; border-bottom: 1px solid #e2ddd3; vertical-align: top; }
+  td:first-child { font-weight: 800; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  .press { display: grid; gap: 14px; }
+  .press div { display: grid; grid-template-columns: 128px 1fr; gap: 12px; align-items: start; }
+  .press .how { font: 700 12px/1.3 var(--label); letter-spacing: 0.08em; text-transform: uppercase; background: var(--navy); color: var(--gold); padding: 7px 9px; border-radius: 6px; text-align: center; }
+  .press b { display: block; }
+  .press span { color: var(--ink-muted); font-size: 15.5px; }
+  .fixes td:first-child { white-space: normal; width: 42%; }
+  @media (max-width: 860px) { .ref { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { .press div { grid-template-columns: 1fr; } .press .how { justify-self: start; } td:first-child { white-space: normal; } }
+
+  /* ------------------------------------------------ faq */
+  .faq { margin-top: 36px; display: grid; gap: 12px; max-width: 860px; }
+  details { background: #fff; border-radius: var(--radius); border: 1px solid #e2ddd3; }
+  summary { cursor: pointer; padding: 18px 52px 18px 20px; font-weight: 800; font-size: 18px; list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font: 700 26px/1 var(--display); color: var(--red); }
+  details[open] summary::after { content: "–"; }
+  summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: var(--radius); }
+  details > div { padding: 0 20px 20px; color: var(--ink-muted); }
+  details > div p + p { margin-top: 10px; }
+
+  /* ------------------------------------------------ facts */
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
+  .facts .fc { background: rgba(247, 245, 244, 0.05); border: 1px solid rgba(247, 245, 244, 0.14); border-radius: var(--radius-lg); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .facts .big { font: 900 clamp(32px, 4vw, 44px)/1 var(--display); color: var(--gold); }
+  .facts .big.r { color: var(--red-signal); }
+  .facts p { color: var(--white); }
+  .facts .src { margin-top: auto; padding-top: 8px; font: 400 12.5px/1.35 var(--label); color: var(--on-navy-muted); }
+  @media (max-width: 900px) { .facts { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .facts { grid-template-columns: 1fr; } }
+
+  /* ------------------------------------------------ footer */
+  footer { background: var(--navy); color: var(--on-navy-muted); padding: 48px 0 calc(48px + env(safe-area-inset-bottom)); border-top: 6px solid var(--red); font-size: 15px; }
+  footer .wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px; }
+  footer .mark { font-size: 28px; }
+  footer p + p { margin-top: 10px; }
+  footer b { color: var(--white); }
+  footer a[href^="mailto:"] { color: var(--gold); text-underline-offset: 3px; }
+  .qrline { display: flex; align-items: center; gap: 16px; margin-top: 20px; max-width: 360px; }
+  .qrline svg { width: 112px; height: 112px; flex: none; display: block; }
+  .qrline p { margin: 0; }
+  @media (max-width: 640px) { .qrline { display: none; } }
+  .ph { background: rgba(233, 207, 134, 0.16); color: var(--gold); padding: 1px 6px; border-radius: 4px; font-family: var(--label); }
+  main .ph { background: #f4e7bd; color: #5a4300; }
+  @media (max-width: 760px) { footer .wrap { grid-template-columns: 1fr; } }
+</style>
+
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">LUNARA<i>.</i></a>
+    <nav aria-label="Sections">
+      <a class="wide" href="#features">Features</a>
+      <a class="wide" href="#inside">Inside</a>
+      <a href="#setup">Set up</a>
+      <a href="#help">Help</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================================================= HERO -->
+<section class="hero navy" aria-labelledby="h-hero">
+  <div class="wrap top">
+    <div>
+      <p class="kicker">A Moon lamp that knows the sky</p>
+      <h1 id="h-hero">Tonight's Moon, <em>on your shelf.</em></h1>
+      <p class="lede">LUNARA lights up in the same shape as the real Moon outside, night after night. Open its page on your phone to follow the space station, read your tides and see what's up in tonight's sky.</p>
+      <div class="cta">
+        <a class="btn primary" href="#features">See what it does</a>
+        <a class="btn ghost" href="#setup">Set up your lamp</a>
+      </div>
+    </div>
+    <div class="moonbox">
+      <div class="moon">
+        <img src="img/moon_disc.jpg" width="760" height="760" alt="The lamp's Moon disc, with the craters and seas raised in relief">
+        <canvas id="phase" aria-hidden="true"></canvas>
+      </div>
+      <p class="moonread" id="phase-read">Tonight's Moon<small>The shading shows tonight's phase.</small></p>
+      <img class="astro" src="img/astro_wave.svg" alt="">
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b>29.5</b><span>days for a full cycle of phases. The lamp keeps in step.</span></div>
+      <div class="stat"><b class="g">61</b><span>colour LEDs behind the Moon, each in its own cell</span></div>
+      <div class="stat"><b class="r">5</b><span>ways to light it, from real phase to party colours</span></div>
+      <div class="stat"><b>4</b><span>dashboard looks borrowed from space history</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================= MEET -->
+<section aria-labelledby="h-meet">
+  <div class="wrap">
+    <p class="kicker">Meet the lamp</p>
+    <h2 id="h-meet">Four parts. One button.</h2>
+    <p class="lede">A Moon disc on a small base. No app to install and no account to make: the lamp makes its own web page, and you open it in your phone's browser.</p>
+    <div class="meet">
+      <figure class="shot">
+        <div style="position:relative">
+          <img src="img/hero_front.jpg" width="820" height="1138" alt="The lamp from the front: a round Moon on a dark base with a small screen and a button">
+          <span class="pin" style="left:46.4%;top:37.7%">1</span>
+          <span class="pin" style="left:40.5%;top:83.2%">2</span>
+          <span class="pin" style="left:69.1%;top:75%">3</span>
+        </div>
+        <figcaption>Front</figcaption>
+      </figure>
+      <figure class="shot">
+        <div style="position:relative">
+          <img src="img/hero_back.jpg" width="820" height="1126" alt="The lamp from the back, showing the power slot low on the Moon">
+          <span class="pin" style="left:45.4%;top:59.6%">4</span>
+        </div>
+        <figcaption>Back</figcaption>
+      </figure>
+      <ol class="parts">
+        <li><span class="n">1</span><div><b>The Moon</b><span>Lights up to match tonight's real Moon.</span></div></li>
+        <li><span class="n">2</span><div><b>The little screen</b><span>Shows the names and numbers you need during setup.</span></div></li>
+        <li><span class="n">3</span><div><b>The button</b><span>It glows. Press it to change the light.</span></div></li>
+        <li><span class="n">4</span><div><b>Power in</b><span>A USB-C slot low on the back of the Moon.</span></div></li>
+      </ol>
+    </div>
+    <p class="cap" style="text-align:left;margin-top:18px">Pictures from the lamp's 3D model. They show an earlier base shape; on the finished lamp the button is a little bigger.</p>
+    <div class="real">
+      <figure class="shot"><img src="img/real_shelf.jpg" width="1200" height="900" loading="lazy" alt="The finished lamp on a wooden table, its Moon lit on one side, with a golf ball beside it for scale"><figcaption>A finished lamp showing that night's Third Quarter Moon. The golf ball is for scale.</figcaption></figure>
+      <figure class="shot"><img src="img/real_dark.jpg" width="1200" height="900" loading="lazy" alt="The lamp's Moon glowing in a dark room, half bright and half dim"><figcaption>The same Moon in a dark room.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================= FEATURES -->
+<section class="band-2" id="features" aria-labelledby="h-feat">
+  <div class="wrap">
+    <p class="kicker">What it does</p>
+    <h2 id="h-feat">A lamp, and a little mission control.</h2>
+    <p class="lede">Type <b>lunara.local</b> into your phone's browser and the lamp's dashboard opens. It has three tabs: Moon, Mission and Lamp.</p>
+
+    <div class="tour">
+
+      <article class="feat">
+        <div>
+          <p class="kicker">Moon tab</p>
+          <h3>The Moon, right now</h3>
+          <p class="body">See tonight's phase and how much of the Moon is lit, with the landing sites marked.</p>
+          <ul>
+            <li><b>Time travel:</b> slide up to 30 days back or ahead.</li>
+            <li><b>Rise and set</b> times, and the next full and new Moon.</li>
+            <li><b>Landing sites:</b> tap one to read its story.</li>
+          </ul>
+          <div class="callout">
+            <img src="img/astro_star.svg" alt="">
+            <div class="balloon fact"><span class="tag">FUN FACT</span><p>We always see the same face of the Moon. It spins exactly once on each trip around Earth.</p><p class="src">Source: NASA, Moon facts</p></div>
+          </div>
+        </div>
+        <div class="phonecol"><div class="phone"><img src="img/phone_moon.jpg" width="640" height="1385" loading="lazy" alt="The Moon tab: tonight's phase, how much is lit, and a time slider"></div></div>
+      </article>
+
+      <article class="feat">
+        <div>
+          <p class="kicker">Moon tab · Sky</p>
+          <h3>What's up in tonight's sky</h3>
+          <p class="body">A map of the sky above you, with the Moon, the planets and the bright stars, and the horizon all around.</p>
+          <ul>
+            <li><b>The Tonight card</b> lists the planets you can see.</li>
+            <li>It also tells you when <b>a meteor shower</b> is on.</li>
+          </ul>
+          <div class="balloon fact"><span class="tag">FUN FACT</span><p>In mid-December, the Geminids can show up to 120 shooting stars an hour under perfect dark skies.</p><p class="src">Source: NASA, Geminids</p></div>
+        </div>
+        <div class="phonecol">
+          <div class="phone sm"><img src="img/phone_sky.jpg" width="640" height="690" loading="lazy" alt="The sky map with the horizon, Moon and planets"></div>
+          <div class="phone sm"><img src="img/phone_tonight.jpg" width="640" height="1191" loading="lazy" alt="The Tonight card listing visible planets"></div>
+        </div>
+      </article>
+
+      <article class="feat">
+        <div>
+          <p class="kicker">Moon tab · Space station</p>
+          <h3>Wave at the space station</h3>
+          <p class="body">The map shows where the International Space Station is right now and the path it's flying. Pass alerts tell you when it will go over your house.</p>
+          <ul>
+            <li>Look for a <b>bright, steady "star"</b> gliding across the sky near dawn or dusk.</li>
+            <li>No telescope needed.</li>
+          </ul>
+          <div class="balloon fact"><span class="tag">FUN FACT</span><p>The station flies 28,000 km/h (17,500 mph) and circles Earth 16 times a day. That's 16 sunrises every day!</p><p class="src">Source: NASA, Spot the Station; ISS facts and figures</p></div>
+        </div>
+        <div class="phonecol"><div class="phone"><img src="img/phone_iss_map.jpg" width="640" height="1074" loading="lazy" alt="A world map with the space station's position and ground track"></div></div>
+      </article>
+
+      <article class="feat">
+        <div>
+          <p class="kicker">Mission tab</p>
+          <h3>Mission control at home</h3>
+          <p class="body">Space radio, a scope and live readouts, plus the tides at a beach near you, space news and the Moon missions flying now. There's even a space playlist.</p>
+          <div class="balloon fact"><span class="tag">FUN FACT</span><p>The Moon tugs on the oceans. Most beaches get two high tides and two low tides every day.</p><p class="src">Source: NASA, Tides</p></div>
+          <div class="balloon note"><span class="tag">NOTE</span><p>Tides, news, radio and mission updates need the internet. The Moon, the sky and the lamp controls keep working without it.</p></div>
+        </div>
+        <div class="phonecol">
+          <div class="phone sm"><img src="img/phone_mission.jpg" width="640" height="1385" loading="lazy" alt="The Mission tab with radio, scope and readouts"></div>
+          <div class="phone sm"><img src="img/phone_tides.jpg" width="640" height="1394" loading="lazy" alt="A tide chart for a nearby beach"></div>
+        </div>
+      </article>
+
+      <article class="feat">
+        <div>
+          <p class="kicker">Lamp tab</p>
+          <h3>Five ways to light the Moon</h3>
+          <p class="body">Real phase, plain moonlight, or a party: choose from the Lamp tab or just press the button.</p>
+          <ul>
+            <li><b>12 colours and 10 animations</b> in Manual mode.</li>
+            <li><b>Brightness</b>, the button's own glow, and quiet hours for space-station alerts.</li>
+            <li><b>A Moon alarm:</b> 30 minutes before your alarm time, the Moon starts to glow and brightens slowly to full light, like a sunrise. Any press stops it.</li>
+          </ul>
+        </div>
+        <div class="phonecol">
+          <div class="phone sm"><img src="img/phone_mode.jpg" width="640" height="799" loading="lazy" alt="Mode buttons on the Lamp tab"></div>
+          <div class="phone sm"><img src="img/phone_colour.jpg" width="640" height="712" loading="lazy" alt="Colour and animation choices"></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================================================= THEMES -->
+<section class="navy" aria-labelledby="h-themes">
+  <div class="wrap">
+    <p class="kicker">Pick a look</p>
+    <h2 id="h-themes">Four looks from space history</h2>
+    <p class="lede">Tap the theme menu at the top right of the dashboard. Each look borrows from a piece of space history: the glowing screens of Apollo Mission Control, NASA's 1975 design manual, the typed Apollo flight plans, and today's Artemis program.</p>
+    <div class="themes">
+      <figure><div class="phone"><img src="img/theme_mission.jpg" width="640" height="1385" loading="lazy" alt="Apollo Mission Control look"></div><figcaption>Apollo Mission Control</figcaption></figure>
+      <figure><div class="phone"><img src="img/theme_standards.jpg" width="640" height="1385" loading="lazy" alt="1975 Graphics Standards look"></div><figcaption>1975 Graphics Standards</figcaption></figure>
+      <figure><div class="phone"><img src="img/theme_flightdoc.jpg" width="640" height="1385" loading="lazy" alt="Apollo flight documents look"></div><figcaption>Apollo Flight Documents</figcaption></figure>
+      <figure><div class="phone"><img src="img/theme_artemis.jpg" width="640" height="1385" loading="lazy" alt="Artemis III look"></div><figcaption>Artemis III</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================= INSIDE -->
+<section id="inside" aria-labelledby="h-inside">
+  <div class="wrap">
+    <p class="kicker">How it's built</p>
+    <h2 id="h-inside">A real Moon map, lit from behind</h2>
+    <p class="lede">The front is a raised map of the Moon's near side. Behind it, a honeycomb gives each light its own cell. Each LED can light its own patch of the Moon, so the lamp can draw the shadow line of any phase.</p>
+    <div class="inside">
+      <figure class="shot"><img src="img/exploded.jpg" width="820" height="585" loading="lazy" alt="The lamp head pulled apart into five layers"><figcaption>The lamp head, pulled apart (3D model)</figcaption></figure>
+      <ol class="stack">
+        <li><div><b>Back cover</b><span>Closes the back of the head.</span></div></li>
+        <li><div><b>LED board</b><span>61 LEDs, each with red, green, blue and white.</span></div></li>
+        <li><div><b>Honeycomb</b><span>61 cells, one per LED, so each one lights its own patch.</span></div></li>
+        <li><div><b>Shell</b><span>The dark ring that holds it all together.</span></div></li>
+        <li><div><b>Moon disc</b><span>The near side in relief: seas, craters and all.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================= BOX -->
+<section class="band-2" aria-labelledby="h-box">
+  <div class="wrap">
+    <p class="kicker">Before you start</p>
+    <h2 id="h-box">What's in the box, and what you bring</h2>
+    <div class="box">
+      <div class="card"><p class="tagline">In the box</p><h3>The lamp</h3><p>A Moon disc standing on a small base with a screen and a button.</p></div>
+      <div class="card"><p class="tagline">In the box</p><h3>The power cord</h3><p>A 5 V USB-C power supply: one plug with the cable attached and an on/off switch on the cord.</p></div>
+      <div class="card bring"><p class="tagline">You bring</p><h3>A phone and your Wi-Fi</h3><p>Your home Wi-Fi name and password. They're usually on a sticker on the router.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================= SETUP -->
+<section id="setup" aria-labelledby="h-setup">
+  <div class="wrap">
+    <p class="kicker">Setup · about 10 minutes</p>
+    <h2 id="h-setup">Set up your lamp in 5 steps</h2>
+    <p class="lede">You need a phone and your home Wi-Fi password. Take it one step at a time.</p>
+
+    <ol class="steps" style="list-style:none;padding:0">
+
+      <li class="step">
+        <span class="num">1</span>
+        <div class="txt">
+          <h3>Plug it in</h3>
+          <p>Turn the lamp around. Push the small end of the cord into the slot low on the back of the Moon. Plug the big end into the wall. Flip the switch on the cord to <b>ON</b>.</p>
+          <p>The little screen on the front lights up.</p>
+        </div>
+        <div class="pic"><img src="img/hero_back.jpg" width="820" height="1126" loading="lazy" alt="The back of the lamp with the USB-C slot" style="max-width:220px;margin:0 auto"><p class="cap">The USB-C slot is low on the back.</p></div>
+      </li>
+
+      <li class="step">
+        <span class="num">2</span>
+        <div class="txt">
+          <h3>Read the little screen</h3>
+          <p>A new lamp makes its own little Wi-Fi so your phone can talk to it. <b>Setup:</b> is the lamp's Wi-Fi name. <b>Pass:</b> is its password.</p>
+          <div class="callout">
+            <img src="img/astro_point.svg" alt="">
+            <div class="balloon note"><span class="tag">NOTE</span><p>The screen shows this for about 8 seconds. <b>Hold the button for 2 seconds</b> to bring it back.</p></div>
+          </div>
+        </div>
+        <div class="pic">
+          <div class="oled" role="img" aria-label="Sample screen: MOON LAMP, Setup LUNARA-1A2B, Pass abcdefghjk, http://192.168.77.1, open /wifi">
+            <div class="hd">MOON LAMP</div>
+            <div>Setup: <span class="v">LUNARA-1A2B</span></div>
+            <div>Pass:&nbsp; <span class="v">abcdefghjk</span></div>
+            <div>http://192.168.77.1</div>
+            <div>open /wifi</div>
+          </div>
+          <p class="cap">A sample. Your lamp shows its own name and password.</p>
+        </div>
+      </li>
+
+      <li class="step">
+        <span class="num">3</span>
+        <div class="txt">
+          <h3>Join the lamp's Wi-Fi</h3>
+          <p><b>Easy way:</b> hold the Moon and tip the lamp back. Point your phone's camera at the code under the base, then tap <b>Join</b>.</p>
+          <p><b>Or:</b> open <b>Settings → Wi-Fi</b>, tap the name that starts with <b>LUNARA-</b>, and type the password from the screen.</p>
+          <div class="balloon note"><span class="tag">NOTE</span><p>Your phone may say "no internet". That's normal. Stay joined.</p></div>
+          <div class="callout">
+            <img src="img/astro_alert.svg" alt="">
+            <div class="balloon warn"><span class="tag">WARNING</span><p>The code under your lamp is its key. Don't post a photo of it online.</p></div>
+          </div>
+        </div>
+        <div class="pic"><img src="img/under_qr.png" width="896" height="556" loading="lazy" alt="The underside of the base with a sample code"><p class="cap">A sample code. It's only a picture. Scan the code under your own lamp.</p></div>
+      </li>
+
+      <li class="step">
+        <span class="num">4</span>
+        <div class="txt">
+          <h3>Tell the lamp about your Wi-Fi</h3>
+          <p>A page called <b>LUNARA Wi-Fi</b> opens by itself. If it doesn't, open your web browser and type the address from the little screen with <b>/wifi</b> on the end. It's usually:</p>
+          <p><span class="addr">http://192.168.77.1<wbr>/wifi</span></p>
+          <p>Type your home Wi-Fi name and password. Pick your time zone. Location is optional. Tap <b>Save and restart</b>.</p>
+          <div class="balloon note"><span class="tag">NOTE</span><p>The lamp uses 2.4 GHz Wi-Fi. If your router shows two names, pick the one without "5G".</p></div>
+        </div>
+        <div class="pic"><div class="phone"><img src="img/phone_wifi_setup.jpg" width="640" height="985" loading="lazy" alt="The LUNARA Wi-Fi page with fields for Wi-Fi name, password and time zone"></div><p class="cap">Sample values. Use your own.</p></div>
+      </li>
+
+      <li class="step">
+        <span class="num">5</span>
+        <div class="txt">
+          <h3>Go home and open your lamp's page</h3>
+          <p>Wait until the screen says <b>WiFi Connected</b>. Switch your phone back to your home Wi-Fi. Then type this into your web browser:</p>
+          <p><span class="addr">http://lunara.local</span></p>
+          <p>Doesn't open? Type the numbers after <b>IP:</b> on the screen instead.</p>
+        </div>
+        <div class="pic">
+          <div class="oled" role="img" aria-label="Sample screen: WiFi Connected, IP 192.168.1.42, lunara.local">
+            <div class="hd">MOON LAMP</div>
+            <div>WiFi Connected</div>
+            <div>IP: <span class="v">192.168.1.42</span></div>
+            <div>lunara.local</div>
+          </div>
+          <p class="cap">A sample. Your numbers will be different.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="callout" style="margin-top:28px;max-width:640px">
+      <img src="img/astro_wave.svg" alt="">
+      <div class="balloon fact"><span class="tag">YOU DID IT!</span><p>Your lamp now glows with tonight's real Moon. Moonlight is sunlight bouncing off the Moon, and the Sun looks about 400,000 times brighter than a full Moon.</p><p class="src">Source: NASA, Moon phases; NSSDC fact sheets (worked out from their brightness figures)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================= REFERENCE -->
+<section class="band-2" id="help" aria-labelledby="h-ref">
+  <div class="wrap">
+    <p class="kicker">Keep this handy</p>
+    <h2 id="h-ref">The button, the modes and quick fixes</h2>
+    <div class="ref">
+      <div class="panel">
+        <h3>One button, four jobs</h3>
+        <div class="press">
+          <div><span class="how">Press</span><p><b>Change the light</b><span>Auto → Auto Black → Moonlight → Manual → Off, then around again.</span></p></div>
+          <div><span class="how">Hold 2 s</span><p><b>Show the address</b><span>The screen shows the lamp's address. During setup, it shows its Wi-Fi name and password.</span></p></div>
+          <div><span class="how">Alarm on</span><p><b>Stop the alarm</b><span>Any press turns it off.</span></p></div>
+          <div><span class="how">Hold + plug in</span><p><b>Start setup again</b><span>Keep holding for 3 seconds. Use this when you get a new router.</span></p></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Five ways to light the Moon</h3>
+        <table>
+          <thead><tr><th>Mode</th><th>Screen</th><th>What you see</th></tr></thead>
+          <tbody>
+            <tr><td>Auto</td><td><span class="chip">AUTO</span></td><td>Tonight's real phase: a warm lit side and a faint purple dark side.</td></tr>
+            <tr><td>Auto Black</td><td><span class="chip">ABLK</span></td><td>The same phase, with the dark side fully off.</td></tr>
+            <tr><td>Moonlight</td><td><span class="chip">MOON</span></td><td>The whole Moon in soft, even warm white.</td></tr>
+            <tr><td>Manual</td><td><span class="chip">MAN</span></td><td>Your pick of 12 colours and 10 animations, chosen in the app.</td></tr>
+            <tr><td>Off</td><td><span class="chip">OFF</span></td><td>Lights off. The screen shows OFF for 30 seconds, then goes dark too. The lamp keeps time.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel" style="grid-column:1/-1">
+        <h3>Reading the little screen</h3>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><style>.screens .t,#scr-base text{fill:#46d9f2;font-family:"Courier Prime","Courier New",monospace;font-weight:700;font-size:8.5px}</style><g id="scr-base"><text x="2" y="16" style="font-size:16px">11:25</text><text x="2" y="28.5">PM</text><text x="2" y="40.5">Third</text><text x="2" y="50.5">Quarter</text><text x="2" y="62">50% lit</text><line x1="64.5" y1="0" x2="64.5" y2="64" stroke="#46d9f2"/><circle cx="96" cy="32" r="26" fill="none" stroke="#46d9f2"/><path d="M96 6 A26 26 0 0 0 96 58 Z" fill="#46d9f2"/></g></defs></svg>
+        <div class="screenkey">
+          <svg viewBox="0 0 128 64" role="img" aria-label="Sample screen: 11:25 PM, mode ABLK, Third Quarter, 50% lit, and a half-lit Moon picture" style="display:block;width:100%;max-width:420px;height:auto;border:6px solid #1b1d21;border-radius:10px;background:#05070b"><use href="#scr-base"/><text x="38" y="28.5" class="t" style="fill:#46d9f2;font-family:'Courier Prime','Courier New',monospace;font-weight:700;font-size:8.5px">ABLK</text></svg>
+          <ol>
+            <li><b>The time</b>, with AM or PM under it.</li>
+            <li><b>The mode</b>, in four letters or fewer, beside AM/PM. The pictures below show each one.</li>
+            <li><b>Tonight's phase</b> and how much of the Moon is lit.</li>
+            <li><b>A little Moon</b> that always shows tonight's real phase, whatever the lamp is doing.</li>
+          </ol>
+        </div>
+        <div class="screens">
+          <figure><svg viewBox="0 0 128 64" role="img" aria-label="The little screen with AUTO beside the time"><use href="#scr-base"/><rect x="36.5" y="20.5" width="27" height="10" fill="none" stroke="#ffd27a" stroke-width="0.8" rx="1"/><text x="38" y="28.5" class="t">AUTO</text></svg><figcaption><b>AUTO</b> = Auto: tonight's phase, faint purple dark side.</figcaption></figure>
+          <figure><svg viewBox="0 0 128 64" role="img" aria-label="The little screen with ABLK beside the time"><use href="#scr-base"/><rect x="36.5" y="20.5" width="27" height="10" fill="none" stroke="#ffd27a" stroke-width="0.8" rx="1"/><text x="38" y="28.5" class="t">ABLK</text></svg><figcaption><b>ABLK</b> = Auto Black: tonight's phase, dark side off.</figcaption></figure>
+          <figure><svg viewBox="0 0 128 64" role="img" aria-label="The little screen with MOON beside the time"><use href="#scr-base"/><rect x="36.5" y="20.5" width="27" height="10" fill="none" stroke="#ffd27a" stroke-width="0.8" rx="1"/><text x="38" y="28.5" class="t">MOON</text></svg><figcaption><b>MOON</b> = Moonlight: the whole Moon in soft white.</figcaption></figure>
+          <figure><svg viewBox="0 0 128 64" role="img" aria-label="The little screen with MAN beside the time"><use href="#scr-base"/><rect x="42.5" y="20.5" width="21" height="10" fill="none" stroke="#ffd27a" stroke-width="0.8" rx="1"/><text x="44" y="28.5" class="t">MAN</text></svg><figcaption><b>MAN</b> = Manual: your colour or animation.</figcaption></figure>
+          <figure><svg viewBox="0 0 128 64" role="img" aria-label="The little screen with OFF beside the time"><use href="#scr-base"/><rect x="42.5" y="20.5" width="21" height="10" fill="none" stroke="#ffd27a" stroke-width="0.8" rx="1"/><text x="44" y="28.5" class="t">OFF</text></svg><figcaption><b>OFF</b> = Off: lights off; the screen goes dark after 30 seconds.</figcaption></figure>
+          <figure><svg viewBox="0 0 128 64" role="img" aria-label="The little screen with CAL beside the time"><use href="#scr-base"/><rect x="42.5" y="20.5" width="21" height="10" fill="none" stroke="#ffd27a" stroke-width="0.8" rx="1"/><text x="44" y="28.5" class="t">CAL</text></svg><figcaption><b>CAL</b> = Calibrating: about 15 seconds while the lamp lines up its lights.</figcaption></figure>
+        </div>
+      </div>
+      <div class="panel" style="grid-column:1/-1">
+        <h3>Quick fixes</h3>
+        <table class="fixes">
+          <thead><tr><th>If…</th><th>Try this</th></tr></thead>
+          <tbody>
+            <tr><td>The little screen stays dark</td><td>In Off mode the screen goes dark after 30 seconds. Press the button once to switch to Auto. Still dark? Check that the switch on the cord is ON and both ends are pushed in.</td></tr>
+            <tr><td>The setup page doesn't open</td><td>Type the address from the screen with <b>/wifi</b> on the end, usually <b>http://192.168.77.1/wifi</b></td></tr>
+            <tr><td>The screen says <b>WiFi offline, retrying every 30s</b></td><td>The Wi-Fi name or password didn't work. Hold the button while you plug the lamp in, keep holding for 3 seconds, and set it up again.</td></tr>
+            <tr><td>lunara.local won't open</td><td>Put your phone back on your home Wi-Fi, or type the numbers after <b>IP:</b> on the screen.</td></tr>
+            <tr><td>No tides, news or radio</td><td>Those need the internet. The Moon, the sky and the lamp controls still work.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 style="margin-top:72px;font-size:clamp(26px,3.6vw,36px)">Questions people ask</h2>
+    <div class="faq">
+      <details>
+        <summary>Do I need an app or an account?</summary>
+        <div><p>No. The lamp makes its own web page. Open it in your phone's browser at <b>http://lunara.local</b>. There's nothing to install and nothing to sign up for.</p></div>
+      </details>
+      <details>
+        <summary>Does it need the internet?</summary>
+        <div><p>It needs your home Wi-Fi for setup. Tides, news, radio and fresh space-station tracking need the internet. The Moon, the sky and the lamp controls keep working without it.</p></div>
+      </details>
+      <details>
+        <summary>Which Wi-Fi does it work with?</summary>
+        <div><p>2.4 GHz Wi-Fi. Most home routers have it. If yours shows two names, pick the one without "5G".</p></div>
+      </details>
+      <details>
+        <summary>What happens if my Wi-Fi changes?</summary>
+        <div><p>The screen says <b>WiFi offline, retrying every 30s</b>, and the lamp keeps trying. To give it the new details, hold the button while you plug it in, keep holding for 3 seconds, and do steps 2 to 5 again.</p></div>
+      </details>
+      <details>
+        <summary>Can I wake up to it?</summary>
+        <div><p>Yes. The Moon alarm starts 30 minutes early with a dim ember glow and brightens to full white light at your alarm time, like a sunrise. It stays on, then pulses gently, for 20 more minutes. Any button press stops it.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================= FACTS -->
+<section class="navy" aria-labelledby="h-facts">
+  <div class="wrap">
+    <p class="kicker">Space facts, checked</p>
+    <h2 id="h-facts">Things to tell people about your Moon</h2>
+    <div class="facts">
+      <div class="fc"><span class="big">384,400 km</span><p>The average distance to the real Moon (238,855 miles). Yours is right here on the shelf.</p><p class="src">NASA, Moon facts</p></div>
+      <div class="fc"><span class="big r">12</span><p>The number of people who have walked on the Moon. The last left on December 14, 1972.</p><p class="src">ESA; NASA, Apollo 17</p></div>
+      <div class="fc"><span class="big">382 kg</span><p>Of Moon rock and soil (842 lb) brought home by six Apollo crews: about 2,200 samples.</p><p class="src">NASA JSC, Lunar sample curation</p></div>
+      <div class="fc"><span class="big">3.8 cm</span><p>The Moon drifts this far from Earth every year (1.5 in). We know because lasers bounce off a mirror Apollo 11 left behind.</p><p class="src">NASA JPL, Apollo 11 laser mirror</p></div>
+      <div class="fc"><span class="big r">9 days</span><p>In April 2026 the Artemis II crew flew around the Moon and home in nine days.</p><p class="src">NASA, Artemis II</p></div>
+      <div class="fc"><span class="big">1/6</span><p>The Moon's gravity compared with Earth's. A 60 lb kid would weigh about 10 lb there.</p><p class="src">NASA, Moon facts (weight worked out)</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="mark" href="#top">LUNARA<i>.</i></a>
+      <p style="margin-top:12px">Questions? Write to us at <a href="mailto:lunara@shadyacres.my">lunara@shadyacres.my</a>.</p>
+      <div class="qrline"><svg class="qr" viewBox="0 0 37 37" role="img" aria-label="QR code that opens this guide" shape-rendering="crispEdges"><rect width="37" height="37" rx="2" fill="#fff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM16 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM25 12h1v1h-1zM28 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM5 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM25 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM32 15h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM32 16h1v1h-1zM6 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM30 18h1v1h-1zM32 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM30 19h1v1h-1zM32 19h1v1h-1zM5 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM12 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM15 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM23 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM32 22h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM14 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM12 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM15 26h1v1h-1zM18 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM21 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM31 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM18 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM20 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM30 31h1v1h-1zM32 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM19 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM26 32h1v1h-1z" fill="#0d1829"/></svg><p>Reading on a computer? Scan this to open the guide on your phone, or go to <b>lunara.shadyacres.my</b>.</p></div>
+    </div>
+    <div>
+      <p>Space facts checked against NASA, ESA, NOAA and JPL pages.</p>
+      <p>Most lamp pictures come from its 3D model; the two photos show a finished lamp. App pictures come from the dashboard's demo mode with a sample city.</p>
+      <p><b>LUNARA is not made or endorsed by NASA.</b> The dashboard looks are inspired by space history.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  // Tonight's phase, worked out in the browser from a reference new Moon (2000-01-06 18:14 UTC)
+  // and the mean synodic month. Mean values drift up to about half a day from the true phase,
+  // so the label says "about".
+  const SYNODIC = 29.530588853;
+  const REF = Date.UTC(2000, 0, 6, 18, 14);
+  const age = ((((Date.now() - REF) / 86400000) % SYNODIC) + SYNODIC) % SYNODIC;
+  const theta = 2 * Math.PI * age / SYNODIC;
+  const lit = (1 - Math.cos(theta)) / 2;
+  const names = [
+    [1.0, "New Moon"], [6.4, "Waxing crescent"], [8.4, "First quarter"], [13.8, "Waxing gibbous"],
+    [15.8, "Full Moon"], [21.1, "Waning gibbous"], [23.1, "Last quarter"], [28.5, "Waning crescent"], [99, "New Moon"]
+  ];
+  const name = names.find(([d]) => age < d)[1];
+  const read = document.getElementById("phase-read");
+  if (read) read.innerHTML = "Tonight: " + name + " · about " + Math.round(lit * 100) + "% lit"
+    + "<small>Worked out in your browser from the average Moon cycle, so it can be off by up to a day.</small>";
+
+  const cv = document.getElementById("phase");
+  if (!cv || !cv.getContext) return;
+  const draw = () => {
+    const box = cv.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const S = Math.max(1, Math.round(box.width * dpr));
+    cv.width = S; cv.height = S;
+    const g = cv.getContext("2d");
+    const r = S / 2, cx = r, cy = r;
+    // Shadow everywhere, then cut the lit part out of it.
+    g.clearRect(0, 0, S, S);
+    g.fillStyle = "rgba(16, 12, 40, 0.84)";
+    g.beginPath(); g.arc(cx, cy, r + 1, 0, 2 * Math.PI); g.fill();
+    g.globalCompositeOperation = "destination-out";
+    g.filter = "blur(" + Math.round(S / 90) + "px)";
+    const k = Math.cos(theta), waxing = age < SYNODIC / 2, N = 120;
+    g.beginPath();
+    for (let i = 0; i <= N; i++) {            // limb, top to bottom
+      const y = -r + 2 * r * i / N, e = Math.sqrt(Math.max(0, r * r - y * y));
+      g.lineTo(cx + (waxing ? e : -e), cy + y);
+    }
+    for (let i = N; i >= 0; i--) {            // terminator, bottom to top
+      const y = -r + 2 * r * i / N, e = Math.sqrt(Math.max(0, r * r - y * y));
+      g.lineTo(cx + (waxing ? k * e : -k * e), cy + y);
+    }
+    g.closePath(); g.fill();
+    g.filter = "none";
+    g.globalCompositeOperation = "source-over";
+  };
+  draw();
+  let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(draw, 120); });
+})();
+</script>
+
+</body>
+</html>
