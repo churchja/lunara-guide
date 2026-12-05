@@ -142,6 +142,24 @@
   .callout img { width: 76px; flex: none; }
   .callout .balloon { flex: 1; }
 
+  /* ------------------------------------------------ holiday mode (seasonal extra, 2026-12-05) */
+  .hol { position: relative; }
+  .hol::before, .hol::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; background: repeating-linear-gradient(135deg, var(--red) 0 14px, var(--white) 14px 28px); }
+  .hol::before { top: 0; } .hol::after { bottom: 0; }
+  .hol figure { margin: 0; }
+  .hol .cap, .hol figcaption { font: 400 12.5px/1.4 var(--label); color: var(--ink-muted); padding-top: 8px; }
+  .hol .oleds { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; max-width: 34em; }
+  .hol .oleds img { width: 100%; border: 6px solid #1b1d21; border-radius: 10px; background: #05070b; image-rendering: pixelated; }
+  .hol .boards { display: grid; gap: 10px; margin-top: 22px; max-width: 34em; }
+  .hol .boards img { width: 100%; border-radius: 10px; }
+  .hol .lights { width: min(100%, 460px); }
+  .hol .lights img { width: 100%; border-radius: var(--radius-lg); }
+  .hol .box { margin-top: clamp(56px, 8vw, 96px); }
+  .hol .box .card { background: #fff; }
+  .hol .howto { font-size: clamp(26px, 3.4vw, 36px); margin-top: clamp(56px, 8vw, 96px); }
+  .hol .howto + .box { margin-top: 28px; }
+  .hol .stop { margin-top: 22px; color: var(--ink-muted); max-width: 46em; }
+
   /* ------------------------------------------------ themes */
   .themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 24px); margin-top: 44px; }
   .themes figure { text-align: center; }
@@ -272,6 +290,7 @@
     <nav aria-label="Sections">
       <a class="wide" href="#features">Features</a>
       <a class="wide" href="#inside">Inside</a>
+      <a class="wide" href="#holiday">Holiday</a>
       <a href="#setup">Set up</a>
       <a href="#help">Help</a>
     </nav>
@@ -457,6 +476,98 @@
       <figure><div class="phone"><img src="img/theme_flightdoc.jpg" width="640" height="1385" loading="lazy" alt="Apollo flight documents look"></div><figcaption>Apollo Flight Documents</figcaption></figure>
       <figure><div class="phone"><img src="img/theme_artemis.jpg" width="640" height="1385" loading="lazy" alt="Artemis III look"></div><figcaption>Artemis III</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<!-- ================================================= HOLIDAY MODE (seasonal extra, added 2026-12-05) -->
+<section class="hol" id="holiday" aria-labelledby="h-hol">
+  <div class="wrap">
+    <p class="kicker">Seasonal extra · built in</p>
+    <h2 id="h-hol">Holiday mode: Santa visits your Moon</h2>
+    <p class="lede">For Christmas, your lamp learns a few new tricks. They are built in and cost nothing extra. One tap switches them on, and you can switch them off again at any time.</p>
+
+    <div class="tour">
+
+      <article class="feat">
+        <div>
+          <p class="kicker">On the lamp · the little screen</p>
+          <h3>Santa flies across the screen</h3>
+          <p class="body">On the hour and on the half hour, Santa and his reindeer fly across the lamp's little screen.</p>
+          <ul>
+            <li><b>Two flights.</b> One from the side, one coming straight at you. The lamp picks one at random each time.</li>
+            <li><b>No waiting.</b> Switching Holiday mode on plays one flight straight away.</li>
+            <li><b>The other shows stay.</b> At quarter past and quarter to, the screen plays what it always plays.</li>
+          </ul>
+          <div class="oleds">
+            <figure><img src="img/oled_santa_side.png" width="512" height="256" loading="lazy" alt="The little screen: Santa in his sleigh behind two reindeer, seen from the side, with the Moon in the corner"><figcaption>Flight one: from the side</figcaption></figure>
+            <figure><img src="img/oled_santa_head.png" width="512" height="256" loading="lazy" alt="The little screen: Santa and two reindeer coming straight at you, with the Moon in the corner"><figcaption>Flight two: straight at you</figcaption></figure>
+          </div>
+          <p class="cap">These two are drawn from the lamp's own picture files. They are not photos.</p>
+        </div>
+        <div class="phonecol"><div class="phone"><img src="img/xmas_card.jpg" width="640" height="652" loading="lazy" alt="The Holiday mode card on the Lamp tab, with its switch ticked and a Play carol button"></div></div>
+      </article>
+
+      <article class="feat">
+        <div>
+          <p class="kicker">Theme menu · a fifth look</p>
+          <h3>A Christmas look, with snow</h3>
+          <p class="body">Tap the theme menu at the top right of your lamp's page and pick <b>Christmas</b>. The page dresses up in red, white and green, and Santa takes over the badge in the corner.</p>
+          <ul>
+            <li><b>Snow.</b> Leave the page alone for a moment and snow begins to fall.</li>
+            <li><b>One tap does both.</b> Picking Christmas also switches Holiday mode on for you.</li>
+            <li><b>Bells and a carol.</b> Sleigh bells, a Ho-Ho-Ho, and “Hark! The Herald Angels Sing” on handbells. They play on your phone or computer, not on the lamp.</li>
+          </ul>
+          <div class="balloon fact"><span class="tag">FUN FACT</span><p>On Christmas Eve 1968, Apollo 8 was circling the real Moon. About a billion people heard its crew wish a Merry Christmas to everyone “on the good Earth.”</p><p class="src">Source: NASA, Apollo 8: Christmas at the Moon; 50 years ago: Apollo 8 in lunar orbit</p></div>
+        </div>
+        <div class="phonecol"><div class="phone"><img src="img/xmas_look.jpg" width="640" height="1280" loading="lazy" alt="The lamp's page in its Christmas look, with a Santa badge and snow falling over tonight's Moon"></div></div>
+      </article>
+
+      <article class="feat">
+        <div>
+          <p class="kicker">Moon tab · in the Christmas look</p>
+          <h3>Follow Santa round the world</h3>
+          <p class="body">In the Christmas look, Santa moves into the Moon tab too.</p>
+          <ul>
+            <li><b>On the world map</b> he circles the globe and stops at your Home every ten minutes.</li>
+            <li><b>In your sky</b> he flies across the star map after dark. The <b>Santa</b> button above the map turns his flights off and on.</li>
+            <li><b>Two countdowns.</b> The Next event board counts down to Christmas, and to the moment NORAD starts tracking Santa on Christmas Eve.</li>
+          </ul>
+          <div class="boards">
+            <img src="img/xmas_board_christmas.jpg" width="1280" height="163" loading="lazy" alt="The Next event board spelling CHRISTMAS with a countdown in days and hours">
+            <img src="img/xmas_board_track.jpg" width="1280" height="163" loading="lazy" alt="The Next event board spelling TRACK SANTA with a countdown to when NORAD starts tracking Santa">
+          </div>
+          <div class="balloon fact"><span class="tag">FUN FACT</span><p>Tracking Santa goes back to 1955, when a child dialed a wrong number and reached an air-defense colonel, who told the child where Santa was. Santa has been tracked every Christmas Eve since.</p><p class="src">Source: NORAD Tracks Santa</p></div>
+        </div>
+        <div class="phonecol">
+          <div class="phone sm"><img src="img/xmas_sky.jpg" width="640" height="871" loading="lazy" alt="The star map of your sky with Santa's sleigh crossing it"></div>
+          <div class="phone sm"><img src="img/xmas_map.jpg" width="640" height="901" loading="lazy" alt="The world map with Santa's sleigh arriving at the Home marker"></div>
+        </div>
+      </article>
+
+      <article class="feat">
+        <div>
+          <p class="kicker">Lamp tab · Christmas lights</p>
+          <h3>Six Christmas patterns for the Moon</h3>
+          <p class="body">The Moon itself can dress up. In the Lamp tab, under <b>Christmas lights</b>, tap one of six moving patterns.</p>
+          <ul>
+            <li><b>Snowfall, snowflake, tree, ornament, candy cane, wreath.</b></li>
+            <li><b>Back to the real Moon:</b> choose <b>Auto</b> in the Lamp tab, or press the lamp's button until the screen says AUTO.</li>
+            <li><b>A few Christmas surprises</b> are hidden in there too. We won't spoil them.</li>
+          </ul>
+          <div class="balloon fact"><span class="tag">FUN FACT</span><p>Santa gets a supermoon this year. The closest full Moon of 2026 turns full on December 23, the night before he flies.</p><p class="src">Source: Space.com, December full Moon 2026</p></div>
+        </div>
+        <div class="phonecol"><figure class="lights"><img src="img/xmas_lights_sim.jpg" width="960" height="640" loading="lazy" alt="Six round Moon discs, each lit with one Christmas pattern: snowfall, snowflake, tree, ornament, candy cane and wreath"><figcaption>A computer simulation of the six patterns shining through the Moon. Not a photo.</figcaption></figure></div>
+      </article>
+
+    </div>
+
+    <h3 class="howto">Switch it on in three steps</h3>
+    <div class="box">
+      <div class="card"><p class="tagline">Step 1</p><h3>Open your lamp's page</h3><p>On your home Wi-Fi, type <b>lunara.local</b> into your phone's browser.</p></div>
+      <div class="card"><p class="tagline">Step 2</p><h3>Pick Christmas</h3><p>Tap the theme menu at the top right and choose <b>Christmas</b>. The page dresses up, and Holiday mode switches on.</p></div>
+      <div class="card"><p class="tagline">Step 3</p><h3>Watch the little screen</h3><p>Santa flies across it straight away. After that, he comes back on every hour and half hour.</p></div>
+    </div>
+    <p class="stop"><b>To switch it off:</b> open the Lamp tab and untick <b>Holiday mode</b>. Santa stops visiting the little screen. To change the page back, pick any other look in the theme menu. The two are separate, so you can keep one without the other.</p>
   </div>
 </section>
 
@@ -654,6 +765,8 @@
             <tr><td>You're giving the lamp away, or want to start over</td><td>Hold the button while you plug the lamp in, and keep holding for 13 seconds, until the screen says <b>RESET DONE</b>. The lamp forgets your Wi-Fi, location, alarm, schedule and colours, then starts setup like a new lamp. The code on the lid and in the guide still works.</td></tr>
             <tr><td>lunara.local won't open</td><td>Put your phone back on your home Wi-Fi, or type the numbers after <b>IP:</b> on the screen.</td></tr>
             <tr><td>No tides, news or radio</td><td>Those need the internet. The Moon, the sky and the lamp controls still work.</td></tr>
+            <tr><td>There is no Holiday mode card on the Lamp tab</td><td>Your lamp left us before Holiday mode was added. Write to us at <a href="mailto:lunara@shadyacres.my">lunara@shadyacres.my</a> and we will help you get it.</td></tr>
+            <tr><td>No snow, and Santa never crosses the sky</td><td>Both hold still when your phone is set to reduce motion. Santa also crosses the sky only after dark, in the Christmas look, while the <b>Santa</b> button above the star map is on.</td></tr>
           </tbody>
         </table>
       </div>
@@ -680,6 +793,10 @@
       <details>
         <summary>How do I find my latitude and longitude?</summary>
         <div><p>Google Maps shows them for any spot on the map. On a computer, open Google Maps, find your home and <b>right-click</b> it. The two numbers at the top of the menu are your latitude and longitude, for example <b style="white-space:nowrap">38.62700, -90.19940</b>. Click them to copy.</p><p>On a phone, open the Google Maps app and <b>touch and hold</b> your home until a red pin drops. The numbers show in the search box (Android) or in the card that slides up (iPhone).</p><p>The first number is the <b>latitude</b>, the second the <b>longitude</b>. Type each into its own box, and keep the minus sign: in the US the longitude always starts with one. Save them on your lamp's page, under <b>Lamp → Location</b>, or in setup if you looked them up before joining the lamp's Wi-Fi.</p></div>
+      </details>
+      <details>
+        <summary>Does Holiday mode cost extra?</summary>
+        <div><p>No. It is built into the lamp. You switch it on and off on the lamp's page.</p></div>
       </details>
       <details>
         <summary>Can I wake up to it?</summary>
@@ -716,8 +833,8 @@
     </div>
     <div>
       <p>Space facts checked against NASA, ESA, NOAA and JPL pages.</p>
-      <p>Most lamp pictures come from its 3D model; the two photos show a finished lamp. App pictures come from the dashboard's demo mode with a sample city.</p>
-      <p><b>LUNARA is not made or endorsed by NASA.</b> The dashboard looks are inspired by space history.</p>
+      <p>Most lamp pictures come from its 3D model; the two photos show a finished lamp. App pictures come from the dashboard's demo mode with a sample city. The Santa screens are drawn from the lamp's own picture files, and the six Christmas patterns are a computer simulation.</p>
+      <p><b>LUNARA is not made or endorsed by NASA or NORAD.</b> The dashboard looks are inspired by space history.</p>
     </div>
   </div>
 </footer>
