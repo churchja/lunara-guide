@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="How to update your LUNARA Moon lamp, one step at a time.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Update your lamp: LUNARA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800;900&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light; --ground: #f7f5f4; --ink: #0d1829; --muted: #4a5570; --red: #c8250f; --blue: #0b3d91; --navy: #0d1829; --gold: #e9cf86; --line: #e2ddd3;
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif; --label: "Courier Prime", "Courier New", monospace; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 400 20px/1.5 var(--display); }
+  .wrap { max-width: 760px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); }
+  h1, h2, p, ul, ol { margin: 0; }
+  h1 { font-size: clamp(38px, 8vw, 60px); line-height: 1.05; font-weight: 900; letter-spacing: -0.01em; }
+  h2 { font-size: 28px; line-height: 1.15; font-weight: 800; }
+  a { color: var(--blue); }
+  a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  .bar { background: var(--navy); border-bottom: 3px solid var(--red); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .bar a { color: #f7f5f4; }
+  .mark { font: 900 22px/1 var(--display); letter-spacing: 0.08em; text-decoration: none; }
+  .mark i { color: #f64137; font-style: normal; }
+  .back { font-size: 17px; }
+  .hero { background: var(--navy); color: #f7f5f4; padding: 40px 0 48px; }
+  .hero p { margin-top: 16px; font-size: 22px; color: #d5dbe7; }
+  .need { padding: 40px 0 8px; }
+  .need ul { margin-top: 14px; padding-left: 1.2em; }
+  .need li + li { margin-top: 10px; }
+  .steps { list-style: none; padding: 24px 0 0; display: grid; gap: 20px; }
+  .steps > li { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: grid; grid-template-columns: 56px 1fr; gap: 6px 18px; }
+  .n { width: 56px; height: 56px; border-radius: 50%; background: var(--red); color: #fff; font: 900 28px/56px var(--display); text-align: center; }
+  .steps h2 { align-self: center; }
+  .body { grid-column: 2; display: grid; gap: 12px; }
+  .start { background: var(--navy) !important; color: #f7f5f4; }
+  .start .n { background: var(--gold); color: var(--navy); }
+  .addr { font: 700 22px/1.3 var(--label); color: var(--gold); overflow-wrap: anywhere; }
+  .stop { border-left: 6px solid var(--red); background: #fbeae7; padding: 12px 16px; border-radius: 0 10px 10px 0; }
+  .shot { position: relative; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .ring { position: absolute; width: 11%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 4px solid #f64137; border-radius: 50%; }
+  .tag { position: absolute; transform: translate(-50%, -50%); background: var(--red); color: #fff; font: 700 16px/1.2 var(--display); padding: 7px 10px; border-radius: 8px; white-space: nowrap; }
+  .cap { font-size: 16px; color: var(--muted); }
+  .help { padding: 44px 0 56px; }
+  .help dt { font-weight: 800; margin-top: 18px; }
+  .help dd { margin: 4px 0 0; }
+  @media (max-width: 560px) { .steps > li { grid-template-columns: 44px 1fr; padding: 20px 18px; } .n { width: 44px; height: 44px; font-size: 22px; line-height: 44px; } .body { grid-column: 1 / -1; margin-top: 8px; } .tag { font-size: 14px; } }
+  @media print { body { font-size: 13pt; background: #fff; } .bar { display: none; } .hero, .start { background: #fff !important; color: #000; } .hero { padding: 0; } .hero p, .addr { color: #000; } .need, .help { padding: 12pt 0 0; } .steps > li { break-inside: avoid; padding: 12pt; } .n { border: 2px solid #000; background: #fff !important; color: #000 !important; line-height: 52px; } .shot { max-width: 320px; } .tag, .ring { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="mark" href="../">LUNARA<i>.</i></a><a class="back" href="../">Back to the guide</a></div></header>
+<section class="hero"><div class="wrap">
+  <h1>Update your lamp</h1>
+  <p>It takes about 15 minutes. Your lamp keeps its settings.</p>
+</div></section>
+<main class="wrap">
+  <section class="need">
+    <h2>You need</h2>
+    <ul>
+      <li><b>A computer</b> (Mac or PC) with Google Chrome. A phone or tablet won't work.</li>
+      <li><b>Your update code.</b> It's in the email we sent you.</li>
+      <li><b>A small Phillips screwdriver.</b></li>
+      <li><b>A USB-C cable</b> that fits your computer. The one from a phone or tablet usually works.</li>
+      <li><b>A towel</b> to lay the lamp on.</li>
+    </ul>
+  </section>
+  <ol class="steps">
+    <li class="start"><div class="n" aria-hidden="true">&#9733;</div><h2>Start here</h2><div class="body">
+      <p>On your computer, open <b>Google Chrome</b>. Type this at the top and press Enter:</p>
+      <p class="addr">lunara.shadyacres.my/update</p>
+      <p>Type in your code and click <b>Open the update</b>. Leave that page open. It shows the same six steps.</p>
+    </div></li>
+    <li><div class="n">1</div><h2>Unplug the lamp</h2><div class="body">
+      <p>Pull the power cord out of the back of the Moon.</p>
+      <p class="stop"><b>Leave it out until step 6.</b> Never plug in the power cord and the computer cable together.</p>
+    </div></li>
+    <li><div class="n">2</div><h2>Take out the four screws</h2><div class="body">
+      <p>Lay the lamp on the towel, Moon side down. Take out the four screws under the base.</p>
+      <div class="shot"><img src="screws.png" width="896" height="556" alt="The bottom of the lamp's base, with a screw in each corner."><span class="ring" style="left:8.1%;top:13%"></span><span class="ring" style="left:91.8%;top:13%"></span><span class="ring" style="left:8.1%;top:86.8%"></span><span class="ring" style="left:91.8%;top:86.8%"></span></div>
+      <p class="cap">A drawing. The code on your lamp is different.</p>
+    </div></li>
+    <li><div class="n">3</div><h2>Lift the bottom plate a little</h2><div class="body">
+      <p>Lift it just enough to see inside.</p>
+      <p class="stop"><b>Go gently.</b> Thin wires join the plate to the lamp. Don't pull them or unplug them.</p>
+    </div></li>
+    <li><div class="n">4</div><h2>Plug in the USB cable</h2><div class="body">
+      <p>Find the small silver board. Push the cable into its socket. Plug the other end into your computer.</p>
+      <div class="shot"><img src="socket.png" width="1400" height="820" alt="The plate with a green board on it. A small silver board stands on the green one, and its USB-C socket is marked in red."><span class="tag" style="left:50%;top:11%">Plug into the red socket</span></div>
+      <p class="cap">A drawing. The socket is red here so you can spot it. Yours is silver.</p>
+      <p>The little screen lights up. The Moon stays dark. That's normal.</p>
+      <p>If your computer asks about the accessory, click <b>Allow</b>.</p>
+    </div></li>
+    <li><div class="n">5</div><h2>Press the button</h2><div class="body">
+      <p>On the update page, click <b>Update my lamp</b>.</p>
+      <p>A small window opens. Click <b>USB JTAG/serial debug unit</b>, then click <b>Connect</b>.</p>
+      <p>Wait a few minutes, until it says <b>Your lamp is updated</b>.</p>
+      <p class="stop"><b>Don't touch the cable or close the page</b> while it works.</p>
+    </div></li>
+    <li><div class="n">6</div><h2>Put it back together</h2><div class="body">
+      <p>Pull the USB cable out <b>first</b>.</p>
+      <p>Tuck the wires in and set the plate back on. Put in the four screws, snug but not tight.</p>
+      <p>Stand the lamp up and plug its power cord back in. You're done!</p>
+    </div></li>
+  </ol>
+  <section class="help">
+    <h2>If something goes wrong</h2>
+    <dl>
+      <dt>The small window is empty.</dt><dd>Push both ends of the cable in firmly. Still empty? Try a different cable. Some only charge.</dd>
+      <dt>It stopped halfway, or the lamp is dark.</dt><dd>Push the cable back in and click <b>Try again</b>.</dd>
+      <dt>My Mac asks about Bluetooth.</dt><dd>Click <b>Allow</b>.</dd>
+      <dt>I don't have a code, or I'm stuck.</dt><dd>Write to <a href="mailto:lunara@shadyacres.my">lunara@shadyacres.my</a>. We'll help you.</dd>
+    </dl>
+  </section>
+</main>
+</body>
+</html>
